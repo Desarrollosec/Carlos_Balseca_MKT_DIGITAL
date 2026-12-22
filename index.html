@@ -6,7 +6,6 @@
     <title>Carlos Balseca | Portafolio Neón Animado</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
 
     <style>
         :root {
@@ -139,6 +138,92 @@
         .skill-6 { bottom: 25%; right: 8%; animation: floatA 7s ease-in-out infinite; }
         .skill-9 { bottom: 5%; right: 18%; animation: floatD 7.2s ease-in-out infinite; }
 
+        /* ================= CONOCE MÁS SOBRE MÍ (SCROLL HORIZONTAL + FLECHAS) ================= */
+        .interactive-section { margin-top: 100px; margin-bottom: 40px; text-align: center; }
+        .interactive-title { font-size: 4rem; margin-bottom: 5px; line-height: 1; }
+        .interactive-subtitle { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 1.1rem; color: #aaaaaa; margin-top: 0; margin-bottom: 30px; }
+
+        .about-carousel-wrapper {
+            position: relative;
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .about-scroll-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+            padding: 20px 10px;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+        }
+
+        .about-scroll-track::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .about-card {
+            flex: 0 0 280px;
+            height: 100px;
+            background: var(--dark-card);
+            border: 2px solid rgba(255, 85, 0, 0.35);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Teko', sans-serif;
+            font-size: 1.5rem;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            padding: 0 15px;
+            box-sizing: border-box;
+            user-select: none;
+            scroll-snap-align: center;
+        }
+
+        .about-card:hover {
+            border-color: var(--neon-orange);
+            color: var(--neon-orange);
+            box-shadow: 0 0 20px var(--neon-orange), inset 0 0 10px rgba(0,0,0,0.6);
+            transform: translateY(-4px);
+        }
+
+        .about-arrow-btn {
+            flex-shrink: 0;
+            background: rgba(0, 0, 0, 0.8);
+            color: var(--neon-orange);
+            border: 2px solid var(--neon-orange);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(255, 85, 0, 0.25);
+        }
+
+        .about-arrow-btn:hover {
+            background: var(--neon-orange);
+            color: #000;
+            box-shadow: 0 0 18px var(--neon-orange);
+            transform: scale(1.08);
+        }
+
         @media(max-width: 768px) {
             .hero-title { font-size: 3.2rem; }
             .hero-subtitle { font-size: 1.15rem; margin-bottom: 25px; }
@@ -156,21 +241,11 @@
             .face-right  { transform: rotateY(90deg) translateZ(150px); }
             .face-top    { transform: rotateX(90deg) translateZ(150px); }
             .face-bottom { transform: rotateX(-90deg) translateZ(150px); }
-        }
 
-        .interactive-section { margin-top: 100px; text-align: center; }
-        .interactive-title { font-size: 4rem; margin-bottom: 5px; line-height: 1; }
-        .interactive-subtitle { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 1.1rem; color: #aaaaaa; margin-top: 0; margin-bottom: 40px; }
-
-        .swiper { width: 100%; padding-top: 20px; padding-bottom: 10px; }
-        .swiper-slide {
-            width: 280px; height: 100px; background: var(--dark-card); border: 2px solid rgba(255, 85, 0, 0.3);
-            border-radius: 20px; display: flex; align-items: center; justify-content: center;
-            font-family: 'Teko', sans-serif; font-size: 1.5rem; color: #fff; cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5); transition: border-color 0.3s, color 0.3s;
-            text-transform: uppercase; letter-spacing: 1px; text-align: center; padding: 0 10px; box-sizing: border-box; user-select: none;
+            /* En móvil se oculta la flecha para dejar scroll táctil limpio */
+            .about-arrow-btn { display: none; }
+            .about-card { flex: 0 0 240px; }
         }
-        .swiper-slide-active { border-color: var(--neon-orange); color: var(--neon-orange); box-shadow: 0 0 20px var(--neon-orange), inset 0 0 10px rgba(0,0,0,0.6); }
 
         .modal-overlay {
             display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%;
@@ -225,6 +300,11 @@
 
         .section-title { font-size: 3.5rem; text-align: center; margin-bottom: 40px; margin-top: 0px; }
 
+        /* Más espacio superior para "Marcas con las que he colaborado" */
+        .brands-title {
+            margin-top: 110px;
+        }
+
         .portfolio-section-layout { display: flex; align-items: center; gap: 40px; max-width: 1100px; margin: 0 auto; }
         .portfolio-carousel-wrapper { flex: 2; max-width: 750px; }
         
@@ -274,6 +354,7 @@
             .portfolio-carousel-wrapper { max-width: 100%; }
             .portfolio-buttons-wrapper { width: 100%; min-width: auto; }
             .portfolio-slide img, .portfolio-slide video { height: 400px; }
+            .brands-title { margin-top: 80px; }
         }
 
         .brands-carousel {
@@ -318,7 +399,7 @@
             position: relative; padding: 25px; margin-bottom: 30px; 
             background: rgba(20, 20, 20, 0.8); border: 1px solid #333; border-radius: 12px; 
             z-index: 3; transition: all 0.6s ease; opacity: 0.3; transform: translateX(-15px);
-            cursor: pointer; /* Hace que se vea cliqueable */
+            cursor: pointer;
         }
         .flow-phase::before { 
             content: ''; position: absolute; top: 30px; left: -36px; width: 18px; height: 18px; 
@@ -397,15 +478,19 @@
         
         <div class="interactive-section">
             <h2 class="interactive-title neon-text">CONOCE MÁS SOBRE MÍ</h2>
-            <p class="interactive-subtitle">(rota las opciones, elige una y revisa)</p>
+            <p class="interactive-subtitle">(desliza las opciones, elige una y revisa)</p>
 
-            <div class="swiper mySwiper">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide" onclick="openModal('modal-perfil')">Mi perfil</div>
-                    <div class="swiper-slide" onclick="openModal('modal-habilidades')">Habilidades</div>
-                    <div class="swiper-slide" onclick="openModal('modal-experiencia')">Experiencia</div>
-                    <div class="swiper-slide" onclick="openModal('modal-conocimientos')">Conocimientos y plataformas</div>
+            <div class="about-carousel-wrapper">
+                <button class="about-arrow-btn" id="aboutPrevBtn" aria-label="Retroceder">&#10094;</button>
+                
+                <div class="about-scroll-track" id="aboutTrack">
+                    <div class="about-card" onclick="openModal('modal-perfil')">Mi perfil</div>
+                    <div class="about-card" onclick="openModal('modal-habilidades')">Habilidades</div>
+                    <div class="about-card" onclick="openModal('modal-experiencia')">Experiencia</div>
+                    <div class="about-card" onclick="openModal('modal-conocimientos')">Conocimientos y plataformas</div>
                 </div>
+
+                <button class="about-arrow-btn" id="aboutNextBtn" aria-label="Avanzar">&#10095;</button>
             </div>
         </div>
     </header>
@@ -437,7 +522,7 @@
                 <div class="portfolio-action-btn" onclick="openModal('modal-juegos')">🤖 Juegos y desarrollos con IA</div>
                 <a href="https://canva.link/dzi0kqqhcwa9onq" target="_blank" class="portfolio-action-btn">🎬 Contenido Audiovisual</a>
                 
-                <div class="portfolio-action-btn" style="border-color: #ffd700; color: #ffd700;" onclick="openBoatoPasswordModal()">💍 Proyecto Boato</div>
+                <div class="portfolio-action-btn" style="border-color: #ffd700; color: #ffd700;" onclick="openBoatoPasswordModal()">💍 Trabajemos juntos</div>
 
                 <div class="portfolio-action-btn" onclick="openInfoPasswordModal()">🔐 Obtener información</div>
                 <a href="./Imgs/CV_Carlos_Balseca.pdf" download="CV_Carlos_Balseca.pdf" class="portfolio-action-btn">📄 Descargar CV</a>
@@ -477,7 +562,7 @@
 
     <div id="modal-password-boato" class="modal-overlay" onclick="closeOutside(event, 'modal-password-boato')">
         <div class="modal-content modal-text-center" style="max-width: 500px; border-color: #ffd700;"><span class="close-btn" onclick="closeModal('modal-password-boato')">&times;</span>
-            <h3 class="neon-text" style="color: #ffd700;">💍 Proyecto Boato</h3>
+            <h3 class="neon-text" style="color: #ffd700;">💍 Trabajemos juntos</h3>
             <p>Por favor, ingresa la clave de acceso:</p>
             <div style="margin-top: 20px;">
                 <input type="password" id="boato-password" class="password-input" style="border-color: #ffd700;" placeholder="Tu clave aquí..." onkeypress="handleEnterBoato(event)">
@@ -598,7 +683,6 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
         // ======= LÓGICA DEL CUBO 3D DE FONDO =======
         const bgCube = document.getElementById('bgCube');
@@ -607,14 +691,18 @@
             bgCube.style.transform = `rotateX(${scrollY * 0.1 + 45}deg) rotateY(${scrollY * 0.15 + 45}deg) rotateZ(${scrollY * 0.05}deg)`;
         });
 
-        // ======= SWIPER =======
-        var swiper = new Swiper(".mySwiper", {
-            effect: "coverflow", grabCursor: true, centeredSlides: true, slidesPerView: "auto", loop: true, speed: 600, 
-            autoplay: { delay: 2500, disableOnInteraction: false, },
-            coverflowEffect: { rotate: 0, stretch: 0, depth: 250, modifier: 1.5, slideShadows: false, },
+        // ======= SCROLL HORIZONTAL CON FLECHAS ("CONOCE MÁS SOBRE MÍ") =======
+        const aboutTrack = document.getElementById('aboutTrack');
+        const aboutPrevBtn = document.getElementById('aboutPrevBtn');
+        const aboutNextBtn = document.getElementById('aboutNextBtn');
+
+        aboutPrevBtn.addEventListener('click', () => {
+            aboutTrack.scrollBy({ left: -300, behavior: 'smooth' });
         });
-        swiper.on('touchStart', function () { swiper.autoplay.stop(); });
-        swiper.on('touchEnd', function () { swiper.autoplay.start(); });
+
+        aboutNextBtn.addEventListener('click', () => {
+            aboutTrack.scrollBy({ left: 300, behavior: 'smooth' });
+        });
 
         // ======= MANEJO DE MODALES =======
         function openModal(modalId) { document.getElementById(modalId).style.display = 'flex'; }
@@ -685,7 +773,6 @@
 
         // ======= LÓGICA ACORDEÓN =======
         function toggleAccordion(contentId, iconId) {
-            // Solo permite abrir si la tarjeta ya está iluminada por la línea de tiempo
             const parentPhase = document.getElementById(contentId).closest('.flow-phase');
             if (!parentPhase.classList.contains('lit-up')) return; 
 
@@ -701,7 +788,7 @@
             }
         }
 
-        // ======= CARRUSEL =======
+        // ======= CARRUSEL DE TRABAJOS =======
         const track = document.getElementById('track');
         const slides = Array.from(track.children);
         const nextButton = document.getElementById('nextBtn');
